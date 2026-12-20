@@ -1,0 +1,81 @@
+---
+title: "Card art and media"
+description: "File types, sizes and limits for maker card images and template media on Botski, and how review works."
+keywords: ["card art", "card image", "media", "screenshots", "video", "TEMPLATE_CARD_UPLOADS_ENABLED"]
+---
+
+Each template in the directory has a card. Makers can also add screenshots and videos to a template page. This page lists the real limits in the Botski code.
+
+## Which picture a card shows
+
+A maker's own icon, letter, or approved upload wins over Botski staff card art. Staff card art is one WebP per template, 16:9 at 1280x720. When a template has no picture of its own, the directory shows a picture made from its description or the mapped staff art.
+
+## Maker card image uploads
+
+<Warning>
+Maker card uploads are controlled by the `TEMPLATE_CARD_UPLOADS_ENABLED` setting. It is `false` in the repo's `.env.example`. If uploads are off, your card keeps its automatic image.
+</Warning>
+
+A maker card upload is one image that becomes the bot's card art.
+
+| Rule | Value |
+| --- | --- |
+| File types | PNG, JPEG, WebP or GIF. Animated GIFs are allowed. |
+| Still image size | Up to 2 MB |
+| GIF size | Up to 3 MB |
+| Card shape | 16:9, stored at up to 1280x720 |
+| Smallest edge | 64 pixels |
+| GIF frames | Up to 120 frames. Longer clips are refused, not cut short. |
+| GIF total size | Frames times pixels per frame, up to 55,000,000 (about 60 frames at 1280x720) |
+| What is stored | Still images as WebP, GIFs as a re-encoded GIF |
+
+### Card upload review
+
+New card images are checked by Botski staff.
+
+| Status | What it means |
+| --- | --- |
+| Waiting for review | Your card uses the automatic image until the upload is approved. |
+| Live on your card | The image shows on your card wherever it appears. |
+| Not approved | Your card uses the automatic image. Upload a different image to try again. |
+| Hidden after reports | Members reported the image. It is off your card until staff look again. |
+
+Visitors can download a card icon from the public template page. The file is named `<slug>-icon.webp`, or `<slug>-icon.gif` for an animated card.
+
+## Template media
+
+Template pages can hold images, uploaded videos and embedded videos.
+
+| Rule | Value |
+| --- | --- |
+| Images per template | Up to 6 |
+| Image size | Up to 5 MB each |
+| Image types | PNG, JPEG or WebP |
+| Image long edge | Up to 2400 pixels. Thumbnails use a 480 pixel long edge. |
+| Uploaded video | MP4 or WebM, up to 200 MB. There is no time limit. |
+| Embedded video | YouTube or X |
+| Description | Optional. Up to 200 characters as alt text, and up to 140 characters as the caption. If you leave it empty, Botski uses a plain fallback such as the template name plus "screenshot". |
+
+### Media limits per member
+
+These limits count across all of a member's templates.
+
+| Limit | Value |
+| --- | --- |
+| Media items per hour | 20 |
+| Media items per day | 60 |
+| Video uploads per day | 3 |
+| Bytes per day | 600 MB |
+| Unfinished video uploads at once | 2 |
+
+Before uploading, you confirm: "I checked these for API keys, tokens, emails, phone numbers, and other people's private info." An approved media item is hidden until an admin looks again once 3 distinct reporters have reported it.
+
+## Style for card art
+
+If you make card art, follow the style rules in [Card art style rules](/contributing/card-art-style-rules).
+
+## Sources
+
+- Maker card upload rules (repo: `src/features/templates/card-upload/rules.ts`)
+- Template media rules (repo: `src/features/templates/media/rules.ts`)
+- Staff card art (repo: `public/brand/template-cards/README.md`)

@@ -1,0 +1,74 @@
+---
+title: "Connect to the Botski MCP server"
+description: "Connection snippets for adding the read-only Botski MCP server to Cursor, Claude Desktop, Claude Code and Grok Bot."
+keywords: ["MCP", "install", "Cursor", "Claude Desktop", "Claude Code", "Grok Bot", "Streamable HTTP"]
+---
+
+<Warning>
+The Botski MCP server is not deployed yet. `https://bot.ski/api/mcp` returns 404 until it ships. These snippets are ready for when it does.
+</Warning>
+
+The server uses Streamable HTTP at `https://bot.ski/api/mcp`. It needs no key or sign-in, because it only reads public Botski data.
+
+## Cursor
+
+Add this to `~/.cursor/mcp.json`, or to `.cursor/mcp.json` in a project:
+
+```json
+{
+  "mcpServers": {
+    "botski": {
+      "url": "https://bot.ski/api/mcp"
+    }
+  }
+}
+```
+
+## Claude Code
+
+```bash
+claude mcp add --transport http botski https://bot.ski/api/mcp
+```
+
+## Claude Desktop
+
+Newer versions of Claude Desktop can add a remote server from **Settings**, under **Connectors**. If your version only runs local servers from `claude_desktop_config.json`, you can bridge to the remote URL with `mcp-remote`:
+
+```json
+{
+  "mcpServers": {
+    "botski": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://bot.ski/api/mcp"]
+    }
+  }
+}
+```
+
+## Grok Bot
+
+Add a custom MCP server in Grok Bot and give it the URL:
+
+```text
+https://bot.ski/api/mcp
+```
+
+Check the current Grok Bot docs for where custom MCP servers are added, since app screens can change.
+
+## Check the connection
+
+Once connected, ask your app to list the Botski tools. You should see 14 tools, starting with `search_botski`. You can also test the endpoint directly:
+
+```bash
+curl -X POST https://bot.ski/api/mcp \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+```
+
+Until the server is deployed, this request returns 404.
+
+## Sources
+
+- Draft Botski MCP server code on branch `joe/mcp-server` (`src/app/api/mcp/route.ts`, `src/features/mcp/`)
+- [Model Context Protocol documentation](https://modelcontextprotocol.io/)

@@ -1,0 +1,32 @@
+---
+title: "CI gates"
+description: "The checks GitHub Actions runs on Botski pull requests, and what makes each one pass."
+keywords: ["CI", "GitHub Actions", "typecheck", "lint", "unit tests", "build", "Playwright"]
+---
+
+GitHub Actions runs CI on pull requests and on pushes to `main`. Draft PRs skip CI, and a draft is checked as soon as it is marked ready for review.
+
+## Checks
+
+| Check | Passes when |
+| --- | --- |
+| Install | `npm ci --no-audit --no-fund` succeeds. |
+| Typecheck | `npx tsc --noEmit` reports no errors. |
+| Lint | No lint problems beyond those in `ci/lint-baseline.json`. |
+| Unit tests | No new failures, and no known failure that now passes. Known failures are listed in `ci/known-test-failures.txt`. When a listed test passes, delete its line. |
+| Build | `npm run build` succeeds. |
+| Smoke and browser checks | The mesh-off admin 404 smoke check and Playwright checks, such as tap areas, pass. |
+
+## Run the same checks locally
+
+```bash
+npx tsc --noEmit
+node scripts/ci/check-lint-baseline.mjs
+node scripts/ci/check-unit-baseline.mjs
+npm run build
+```
+
+## Sources
+
+- Repo `.github/workflows/ci.yml`
+- Repo `ci/known-test-failures.txt` and `ci/lint-baseline.json`

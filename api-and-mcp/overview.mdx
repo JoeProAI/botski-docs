@@ -1,0 +1,90 @@
+---
+title: "Public endpoints"
+description: "The public, read-only data Botski serves today, and why the /api/v1 contract is not live yet."
+keywords: ["API", "endpoints", "llms.txt", "grokmos", "search", "templates", "JSON"]
+---
+
+Botski serves some public data that agents and tools can read without signing in. All of the endpoints on this page are read-only `GET` requests. None of them need a key.
+
+## The /api/v1 contract is not live
+
+The repo includes `docs/openapi.json`, an OpenAPI 3.1 file titled "Botski API foundation contract". Its own description says it holds "Frozen handoff types, not a claim of live endpoint implementation."
+
+The `/api/v1/*` routes are stubs. A public stub answers with HTTP 503 and the code `INTEGRATION_NOT_READY`. For example, `GET https://bot.ski/api/v1/status` returns 503 today. Do not build against `/api/v1/*` until Botski says it is live.
+
+## Live public read endpoints
+
+| Endpoint | Returns |
+| --- | --- |
+| [`GET /llms.txt`](https://bot.ski/llms.txt) | A plain-text index of Botski pages, Learn guides, templates and blog posts, written for AI tools. |
+| [`GET /sitemap.xml`](https://bot.ski/sitemap.xml) | The XML sitemap of public bot.ski pages. |
+| [`GET /grokmos/data.json`](https://bot.ski/grokmos/data.json) | A JSON feed of approved, live templates with public fields only. |
+| [`GET /api/search/suggest?q=...`](https://bot.ski/api/search/suggest?q=email) | Search suggestions across public Botski pages and approved templates. |
+| `GET /api/templates/{id}/latest` | The public details and newest update for one approved template. `{id}` can be the template slug or id. |
+| `GET /api/templates/{id}/source` | The public source credit for one template, and how many listings build on it. |
+| `GET /api/u/{handle}/templates` | The public templates shared by one maker. |
+
+See [llms.txt, sitemap and the template feed](/api-and-mcp/llms-txt) for more on the first three.
+
+### Search suggestions
+
+```bash
+curl "https://bot.ski/api/search/suggest?q=email"
+```
+
+The response has the `query`, a `state`, a `message`, and a `suggestions` list. Each suggestion has a `title`, a `section` (such as Blog, Learn or Policies) and an `href` on bot.ski. The search uses the public page index and makes no model calls.
+
+### One template's latest details
+
+```bash
+curl "https://bot.ski/api/templates/liftie/latest"
+```
+
+```json
+{
+  "id": "76885db9-8749-4066-86f2-7a36026c46fc",
+  "slug": "liftie",
+  "title": "Liftie",
+  "category": "Research & Data",
+  "description": "Liftie finds Grok Bot templates on bot.ski that fit your work, reads each listing with you before you add it, and flags updates. It only reads public pages and never signs in or posts for you.",
+  "pageUrl": "https://bot.ski/templates/liftie",
+  "installUrl": "https://x.ai/bot/Ur_n8onb2xQXK5RLGvvjj",
+  "lastUpdatedAt": null,
+  "latestUpdate": null,
+  "checkUrl": "https://bot.ski/api/templates/76885db9-8749-4066-86f2-7a36026c46fc/latest",
+  "tries": null
+}
+```
+
+This is the live response for Liftie on December 19, 2026. `installUrl` is the template's public x.ai link. `tries` is always `null` in public responses, because try counts are private to the maker.
+
+### Source credit
+
+```bash
+curl "https://bot.ski/api/templates/liftie/source"
+```
+
+```json
+{"data":{"credit":null,"forks":{"listingId":"liftie","count":0}}}
+```
+
+### A maker's templates
+
+```bash
+curl "https://bot.ski/api/u/joepro/templates"
+```
+
+The response is wrapped in `data`, with the `handle`, `displayName`, `total`, and a `templates` list. Each template has an `id`, `title`, `summary`, `href`, `createdAt` and `approvedAt`. The endpoint also accepts `cursor` and `limit` query values for paging.
+
+## Not public
+
+Some template routes need a signed-in owner or staff, or are switched off. For example, `GET /api/templates/{id}/card-image` answers 401 without sign-in. Do not rely on routes that are not listed above.
+
+## MCP
+
+If you want an AI app to search and read Botski through tools instead of raw URLs, see the [Botski MCP server](/api-and-mcp/mcp-overview).
+
+## Sources
+
+- [docs/openapi.json](https://github.com/RichSilverX/botski/blob/main/docs/openapi.json) in the Botski repo
+- Live responses from bot.ski, checked December 19, 2026

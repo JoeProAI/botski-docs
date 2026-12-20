@@ -1,0 +1,59 @@
+---
+title: "Design and copy rules"
+description: "Brand colors for light and dark mode, and the copy rules for anything written for Botski."
+keywords: ["design", "colors", "dark mode", "copy", "style", "brand"]
+---
+
+These rules keep Botski pages and docs consistent in both light and dark mode.
+
+## Brand colors
+
+The site palette is defined in `src/styles/tokens.css`. Do not copy literal colors into feature styles.
+
+| Token | Light | Dark |
+| --- | --- | --- |
+| Ground (background) | `#e4e8f5` | `#131833` |
+| Surface | `#f7f8fd` | `#1b2143` |
+| Raised | `#d9def0` | `#242b52` |
+| Field | `#c9d0ec` | `#2d3562` |
+| Text | `#151a33` | `#eef0fa` |
+| Muted text | `#484f72` | `#b3b9da` |
+| Accent | `#96388a` | `#e8a6d8` |
+| Accent text | `#85307a` | `#edb3de` |
+| Focus | `#262e6e` | `#ffffff` |
+
+Brand teal `#0d7377` and orange `#f57f17` stay as they are. Amber and red are for status only, never accents or fields.
+
+## Light and dark mode
+
+Every page change must work in light mode and dark mode. Check both before you open a PR.
+
+## Widths
+
+Check pages at phone widths (320 and 390 pixels) and at desktop widths.
+
+## Copy
+
+- Spell it **Botski**.
+- Write plain, friendly English.
+- Do not use em dashes.
+- Do not use filler words that add nothing.
+- Put sources in one list at the bottom of the page. Put disclaimers in the footer only.
+- Never invent numbers, quotes, install links, listings or test results. When something is not ready, say so.
+- Never publish private information about anyone.
+- Save text files as UTF-8 without a BOM, with LF line endings.
+
+## Images
+
+- Use real visuals. Never use a made-up photo of a real person.
+- Never mirror Botski's art.
+- Never overwrite a maker's upload.
+
+## Logo
+
+These docs use the Botski face (`logo/botski-face.svg`) as a placeholder logo and favicon. Rich can swap in a different mark later.
+
+## Sources
+
+- Repo `src/styles/tokens.css`
+- Repo `public/brand/README.md`

@@ -1,0 +1,126 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "Botski Docs",
+  "description": "Docs for Botski (bot.ski): finding and sharing Grok Bot templates, Learn guides, the glossary, and the Botski MCP server.",
+  "colors": {
+    "primary": "#96388a",
+    "light": "#e8a6d8",
+    "dark": "#b055a0"
+  },
+  "logo": {
+    "light": "/logo/botski-face.svg",
+    "dark": "/logo/botski-face.svg",
+    "href": "https://bot.ski"
+  },
+  "favicon": "/logo/botski-face.svg",
+  "navbar": {
+    "links": [
+      { "label": "bot.ski", "href": "https://bot.ski" }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Open Botski",
+      "href": "https://bot.ski"
+    }
+  },
+  "footer": {
+    "links": [
+      {
+        "header": "Botski",
+        "items": [
+          { "label": "Templates", "href": "https://bot.ski/templates" },
+          { "label": "Learn", "href": "https://bot.ski/learn" },
+          { "label": "Glossary", "href": "https://bot.ski/learn/glossary" }
+        ]
+      },
+      {
+        "header": "Policies",
+        "items": [
+          { "label": "Community guidelines", "href": "https://bot.ski/legal/community-guidelines" },
+          { "label": "Terms", "href": "https://bot.ski/legal/terms" },
+          { "label": "Privacy", "href": "https://bot.ski/legal/privacy" }
+        ]
+      }
+    ]
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Getting started",
+        "groups": [
+          {
+            "group": "Start here",
+            "pages": [
+              "index",
+              "quickstart",
+              "finding-templates",
+              "installing-a-template",
+              "first-hour-after-you-add-a-bot",
+              "using-templates-safely"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Makers",
+        "groups": [
+          {
+            "group": "Share your work",
+            "pages": [
+              "makers/submitting-a-template",
+              "makers/listing-guidelines",
+              "makers/updates-and-adaptations",
+              "makers/card-art-and-media",
+              "makers/task-reports-and-feedback",
+              "makers/template-packs",
+              "makers/using-liftie",
+              "makers/community-guidelines"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Learn and glossary",
+        "groups": [
+          {
+            "group": "Learn",
+            "pages": ["learn/overview", "learn/glossary"]
+          }
+        ]
+      },
+      {
+        "tab": "API and MCP",
+        "groups": [
+          {
+            "group": "Public data",
+            "pages": ["api-and-mcp/overview", "api-and-mcp/llms-txt"]
+          },
+          {
+            "group": "Botski MCP server",
+            "pages": [
+              "api-and-mcp/mcp-overview",
+              "api-and-mcp/mcp-install",
+              "api-and-mcp/mcp-tools"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Contributing",
+        "groups": [
+          {
+            "group": "Working on bot.ski",
+            "pages": [
+              "contributing/local-setup",
+              "contributing/branch-and-pr-workflow",
+              "contributing/ci-gates",
+              "contributing/design-and-copy-rules",
+              "contributing/card-art-style-rules"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

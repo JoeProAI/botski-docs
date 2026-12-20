@@ -1,0 +1,42 @@
+---
+title: "Task reports and feedback"
+description: "How members report a template trial on Botski, what a task report contains, and how comments are moderated."
+keywords: ["task report", "feedback", "comments", "trial", "rating"]
+---
+
+A task report is a member's account of one task with a template. It asks whether the template did its stated job under the conditions reported. A wish for another feature does not make a completed job a failure.
+
+## What a task report contains
+
+New feedback starts with four fields. Each field can be up to 220 characters.
+
+| Field | Form question | Required |
+| --- | --- | --- |
+| Task attempted | What did you try? | Yes |
+| Promised result | What did you expect? | Yes |
+| Actual result | What happened? | Yes |
+| What you had to fix or finish | What did you change? (optional) | No |
+
+The report shows under the heading `Task report (member reported)`, followed by one line per field.
+
+## How reports are handled
+
+- Reports use the template comment system, with the same moderation and rate limits.
+- A task report is not shared to the feed unless the member opts in.
+- A held report is not shown as publicly approved.
+- If sending fails, your draft is kept.
+- Reports can describe success, partial completion or failure. A positive rating is never required.
+
+## What a report does not prove
+
+Task reports are member testimony. A creator can also write one, and the Creator label stays visible when it applies. A report does not prove installation, independence, endorsement or repeat use. Reports are not used to grant credits or change ranking.
+
+## Comments
+
+Signed-in members can leave plain-text comments of up to 1,000 characters on a template page. A new account's first comment is reviewed before it shows. Anyone signed in can report a comment. A comment that exposes secrets or personal information is hidden right away. The "Creator" tag goes only to someone whose claim Botski has checked.
+
+## Sources
+
+- Template trials and meaningful variations (repo: `docs/template-trial-standard.md`)
+- Task report format (repo: `src/features/templates/task-report.ts`)
+- [How Templates work](https://bot.ski/learn/templates)

@@ -1,0 +1,181 @@
+---
+title: "MCP tools and resources"
+description: "Reference for the 14 read-only Botski MCP tools and the botski:// resources, with their arguments and what they return."
+keywords: ["MCP", "tools", "resources", "search_botski", "search_templates", "botski://"]
+---
+
+<Warning>
+The Botski MCP server is in a draft branch and is not deployed yet. This reference comes from the draft code and may change before it ships.
+</Warning>
+
+Every tool is read-only and returns public JSON, the same fields the matching bot.ski page or public JSON feed shows. List tools return 20 rows by default and 50 at most. When a slug is not found, the tool returns an error result such as `No public template found for "..."`.
+
+## Tool list
+
+| Tool | What it does |
+| --- | --- |
+| `search_botski` | Search public Botski pages: Learn guides, glossary, blog, templates and site pages. |
+| `search_templates` | Find approved community templates by words, category, or both. |
+| `get_template` | Read one approved template. |
+| `list_templates` | List approved templates, newest first or A to Z. |
+| `list_categories` | List the template category tree with template counts. |
+| `list_makers_templates` | List the approved templates shared by one maker. |
+| `search_glossary` | Find glossary terms, or list them A to Z. |
+| `get_glossary_term` | Read one glossary term. |
+| `list_learn_guides` | List the Learn guides. |
+| `get_learn_guide` | Read one Learn guide as plain text. |
+| `get_faq` | Read one FAQ answer, or list every question. |
+| `list_blog_posts` | List published blog posts, newest first. |
+| `get_blog_post` | Read one published blog post. |
+| `compare_assistants` | Compare always-on AI assistants from the /compare page. |
+
+## search_botski
+
+Search public Botski pages. Returns ranked hits with title, section, snippet and URL.
+
+| Argument | Type | Notes |
+| --- | --- | --- |
+| `query` | string | Required. Words to search for. |
+| `section` | string | Optional. One of Learn, Blog, Play, Directory, Join, Plan, Workflows, Botski Made, Policies, Feed, Compare, Templates, Site. |
+| `limit` | integer | Optional. 1 to 50, default 20. |
+
+## search_templates
+
+Find approved community Grok Bot templates on Botski by words, category, or both.
+
+| Argument | Type | Notes |
+| --- | --- | --- |
+| `query` | string | Optional. Words to match in the title, description, maker or category. Leave out to list a category. |
+| `category` | string | Optional. A category slug or label, for example `engineering` or `Personal`. |
+| `limit` | integer | Optional. 1 to 50, default 20. |
+
+## get_template
+
+Read one approved Botski template: description, maker, category, dates, page URL, and the public x.ai install link when the template page has one.
+
+| Argument | Type | Notes |
+| --- | --- | --- |
+| `slug` | string | Required. Template slug or id, for example `liftie`. |
+
+The result adds `id`, `fullDescription`, `installUrl`, `lastUpdatedAt`, `latestUpdate` and `checkUrl` to the template summary.
+
+## list_templates
+
+List approved Botski templates, newest first or A to Z, optionally within one category.
+
+| Argument | Type | Notes |
+| --- | --- | --- |
+| `category` | string | Optional. A category slug or label. |
+| `sort` | string | Optional. `newest` or `title`, default `newest`. Newest uses the date the template went live. |
+| `limit` | integer | Optional. 1 to 50, default 20. |
+| `offset` | integer | Optional. Rows to skip, for paging. Up to 5000. |
+
+## list_categories
+
+List the Botski template category tree with the number of approved templates in each category. It takes no arguments.
+
+## list_makers_templates
+
+List the approved Botski templates shared by one public maker handle.
+
+| Argument | Type | Notes |
+| --- | --- | --- |
+| `handle` | string | Required. Maker handle, with or without @. |
+| `limit` | integer | Optional. 1 to 50, default 20. |
+| `offset` | integer | Optional. Rows to skip, for paging. |
+
+## search_glossary
+
+Find Botski glossary terms by term, alias or definition. Leave out the query to list terms A to Z.
+
+| Argument | Type | Notes |
+| --- | --- | --- |
+| `query` | string | Optional. Term, alias or words to find. |
+| `limit` | integer | Optional. 1 to 50, default 20. |
+
+When a query finds nothing, the result can include a `suggestion`.
+
+## get_glossary_term
+
+Read one Botski glossary term: definition, why it matters, examples, related terms and sources.
+
+| Argument | Type | Notes |
+| --- | --- | --- |
+| `slug` | string | Required. Glossary slug, for example `agent-email`. |
+
+## list_learn_guides
+
+List the Botski Learn guides with their paths, titles and short descriptions. It takes no arguments.
+
+## get_learn_guide
+
+Read one Botski Learn guide as plain text, section by section, with its sources.
+
+| Argument | Type | Notes |
+| --- | --- | --- |
+| `slug` | string | Required. Guide path after `/learn/`, for example `git` or `apis-and-connections/mcp`. |
+
+## get_faq
+
+Read one Botski FAQ answer by slug, or list every FAQ question when no slug is given.
+
+| Argument | Type | Notes |
+| --- | --- | --- |
+| `slug` | string | Optional. FAQ slug. |
+
+## list_blog_posts
+
+List published Botski blog posts, newest first, with title, date, summary and URL.
+
+| Argument | Type | Notes |
+| --- | --- | --- |
+| `limit` | integer | Optional. 1 to 50, default 20. |
+| `offset` | integer | Optional. Rows to skip, for paging. |
+
+## get_blog_post
+
+Read one published Botski blog post: body text and its sources.
+
+| Argument | Type | Notes |
+| --- | --- | --- |
+| `slug` | string | Required. Blog post slug. |
+
+## compare_assistants
+
+Compare always-on AI assistants from the Botski /compare page, with dated sources. Leave out ids for every assistant.
+
+| Argument | Type | Notes |
+| --- | --- | --- |
+| `ids` | array of strings | Optional. 1 to 9 assistant ids or slugs. |
+
+## Template summary fields
+
+Template tools return each template with these fields:
+
+| Field | Meaning |
+| --- | --- |
+| `slug` | The template slug on bot.ski. |
+| `title` | The template name. |
+| `maker`, `makerUrl` | The maker handle, and the maker's profile URL when the handle starts with @. |
+| `description` | The short description. |
+| `category`, `categoryPath`, `categorySlugs` | Category details. |
+| `url` | The template page on bot.ski. |
+| `createdAt`, `approvedAt`, `updatedAt` | Dates, when known. |
+| `tries` | Always `null`. Try counts are private to the maker. |
+
+## Resources
+
+The server lists read-only `botski://` resources.
+
+| Resource | Type | What it returns |
+| --- | --- | --- |
+| `botski://llms.txt` | `text/plain` | The public llms.txt index of Botski pages, Learn guides, templates and blog posts. |
+| `botski://templates/{slug}` | `application/json` | The same public JSON as `get_template` for that template. |
+| `botski://glossary/{slug}` | `application/json` | The same public JSON as `get_glossary_term` for that term. |
+| `botski://learn/{slug}` | `application/json` | The same public JSON as `get_learn_guide` for that guide. The slug is the guide path, which can include `/`. |
+
+`resources/list` returns `botski://llms.txt` plus one resource for each public template, glossary term and Learn guide. A missing resource returns a "Resource not found" error.
+
+## Sources
+
+- Draft Botski MCP server code on branch `joe/mcp-server` (`src/features/mcp/tools.ts`, `schemas.ts`, `resources.ts`, `limits.ts`)

@@ -1,0 +1,61 @@
+---
+title: "llms.txt, sitemap and the template feed"
+description: "How AI agents can read Botski's llms.txt, sitemap.xml and grokmos/data.json to find pages and templates."
+keywords: ["llms.txt", "sitemap", "grokmos", "data.json", "agents", "crawlers"]
+---
+
+Botski publishes three public files that help AI tools find and read the site. All three are read-only.
+
+## llms.txt
+
+[`https://bot.ski/llms.txt`](https://bot.ski/llms.txt) is a plain-text index written for AI tools. It starts with a short description of Botski:
+
+> Botski (bot.ski) is an independent site of plain-English guides, a glossary, comparisons and a community template directory for Grok Bot. It is not official xAI documentation. Templates open on x.ai; bot.ski never installs anything.
+
+It then lists start-here pages, Learn guides, templates and blog posts, each with a link and a short note. The template list is read on each request, so templates that go live without a deploy still appear. If the template list cannot be read, the file says the list is unavailable instead of showing it as empty.
+
+```bash
+curl https://bot.ski/llms.txt
+```
+
+## sitemap.xml
+
+[`https://bot.ski/sitemap.xml`](https://bot.ski/sitemap.xml) lists public bot.ski pages as XML, including Learn guides, glossary terms, templates and blog posts. Use it when you need every public URL.
+
+```bash
+curl https://bot.ski/sitemap.xml
+```
+
+## The template feed
+
+[`https://bot.ski/grokmos/data.json`](https://bot.ski/grokmos/data.json) is a JSON feed of approved, live templates with public fields only. It has no emails and no submitter ids.
+
+| Field | Meaning |
+| --- | --- |
+| `schema` | The feed schema number. |
+| `source` | `live` or `baked`. |
+| `generatedAt` | When the feed was generated. |
+| `count` | How many templates the feed holds. |
+| `factsNote` | Explains the extra date and description fields. |
+| `templates` | The template list. |
+
+Each template includes its `id`, `title`, `maker`, `url` on bot.ski, `description`, category details in `sourceHierarchy`, and dates. The feed explains its dates this way: `createdAt` is when the template was shared, `approvedAt` is when it went live on bot.ski, and `updatedAt` is the maker's newest update note, or `null` when there is none. `fullDescription` is the maker's saved description, not clipped, while `description` is the tile preview.
+
+`tries` is always `null`, because try counts are private to the maker.
+
+```bash
+curl https://bot.ski/grokmos/data.json
+```
+
+## Which one to use
+
+- Use `llms.txt` for a short, readable map of the site.
+- Use `sitemap.xml` for the full list of public URLs.
+- Use `grokmos/data.json` for structured template data.
+- To search and read through tools, use the [Botski MCP server](/api-and-mcp/mcp-overview).
+
+## Sources
+
+- [bot.ski/llms.txt](https://bot.ski/llms.txt)
+- [bot.ski/sitemap.xml](https://bot.ski/sitemap.xml)
+- [bot.ski/grokmos/data.json](https://bot.ski/grokmos/data.json)

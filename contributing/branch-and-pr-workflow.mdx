@@ -1,0 +1,40 @@
+---
+title: "Branch and PR workflow"
+description: "How changes to bot.ski move from a branch to a draft pull request, review, merge and deploy."
+keywords: ["branches", "pull request", "draft PR", "review", "merge", "deploy"]
+---
+
+Changes to bot.ski go through branches and draft pull requests. Nothing is pushed straight to `main`.
+
+<Steps>
+  <Step title="Create a branch">
+    Branch from `main` and name it for the work, for example `joe/<topic>` for Joe's work.
+  </Step>
+  <Step title="Make the change">
+    Keep the change focused. Do not touch feature flags, migrations, env, config or workflows without approval. If a change needs a migration, mark it as needing Rich's approval and stop.
+  </Step>
+  <Step title="Check it locally">
+    Run typecheck, lint, unit tests and the build. For page changes, check phone and desktop widths in both light and dark mode.
+  </Step>
+  <Step title="Open a draft PR">
+    Open the PR as a draft. Say what changed and why, which widths and themes you checked, and list sources for any facts in the copy.
+  </Step>
+  <Step title="Get CI green">
+    Mark the PR ready so CI runs. See [CI gates](/contributing/ci-gates).
+  </Step>
+  <Step title="Review, merge and deploy">
+    Rich decides merges. Merging and deploying are handled by the people responsible for them. Contributors do not deploy.
+  </Step>
+</Steps>
+
+## Never
+
+- Push to `main`.
+- Force push or rewrite a shared branch.
+- Turn on a feature flag, or change migrations, env or config without approval.
+- Commit secrets.
+
+## Sources
+
+- Repo `docs/handoff/joe.md` (rules the Joe lane follows)
+- Repo `.github/workflows/ci.yml`

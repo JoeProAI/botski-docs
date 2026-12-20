@@ -1,0 +1,54 @@
+---
+title: "Botski MCP server"
+description: "The hosted, read-only Botski MCP server lets AI apps search and read public Botski templates, guides, glossary terms and posts."
+keywords: ["MCP", "Model Context Protocol", "Botski MCP", "read-only", "Streamable HTTP"]
+---
+
+<Warning>
+The Botski MCP server is in a draft branch (`joe/mcp-server`) and is not deployed yet. `https://bot.ski/api/mcp` returns 404 today. The details below come from the draft code and may change before it ships.
+</Warning>
+
+The Botski MCP server is a hosted, read-only [Model Context Protocol](https://bot.ski/learn/apis-and-connections/mcp) server. It lets an AI app such as Cursor, Claude or Grok Bot search and read public Botski content through tools, instead of scraping pages.
+
+## Endpoint
+
+| Item | Value |
+| --- | --- |
+| URL | `https://bot.ski/api/mcp` |
+| Transport | Stateless Streamable HTTP. Each `POST` carries one JSON-RPC message and gets one JSON answer. |
+| Other methods | `GET` and `DELETE` answer 405 with `Allow: POST`. |
+| Sign-in | None. The server only reads public data. |
+| Server name and version | `botski`, `1.0.0` |
+| Protocol versions | `2025-11-25`, `2025-06-18`, `2025-03-26` |
+
+## What it can do
+
+- 14 read-only tools for site search, templates, categories, makers, the glossary, Learn guides, the FAQ, the blog and Compare. See [MCP tools and resources](/api-and-mcp/mcp-tools).
+- Read-only `botski://` resources: `botski://llms.txt`, plus one resource for each public template, glossary term and Learn guide.
+- Supported methods: `initialize`, `ping`, `tools/list`, `tools/call`, `resources/list` and `resources/read`.
+
+It reads the same public loaders the bot.ski pages use, so its answers match bot.ski. It never writes, and it does not read private fields. Try counts are private to the maker, so `tries` is always `null`.
+
+## Limits
+
+| Limit | Value |
+| --- | --- |
+| Request body | Up to 32 KB. Larger bodies get HTTP 413. |
+| Search query or short text | Up to 120 characters |
+| Slug, path, handle or category | Up to 200 characters |
+| Resource URI | Up to 512 characters |
+| Rows per list | 20 by default, 50 at most |
+| Largest offset | 5000 |
+| Requests per IP | 60 per minute |
+
+Batch requests are not supported. Unknown argument keys are refused.
+
+## Next steps
+
+- [Connect to the Botski MCP server](/api-and-mcp/mcp-install)
+- [MCP tools and resources](/api-and-mcp/mcp-tools)
+
+## Sources
+
+- Draft Botski MCP server code on branch `joe/mcp-server` (`src/features/mcp/`)
+- [MCP explained](https://bot.ski/learn/apis-and-connections/mcp)

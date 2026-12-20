@@ -1,0 +1,36 @@
+---
+title: "Card art style rules"
+description: "The style rules for Botski template card art, including the v5 set and what fails a style check."
+keywords: ["card art", "v5", "style", "template cards", "webp"]
+---
+
+Template cards in the directory use card art. Staff card art fills in when a maker has no picture of their own.
+
+## Staff card art
+
+- One WebP per template slug, mapped in `content/template-card-art.json`.
+- The v5 set (November 13, 2026) is 140 cards named `<slug>-v5.webp`, 16:9 at 1280x720. The cards show Grok Bot icon heads in job exosuits.
+- Bump the suffix (for example `-v6`) when art changes, because these files are served with a year-long cache.
+- A mapped file that is missing is skipped at runtime.
+- A maker's own icon, letter, or approved upload wins over staff card art.
+- Do not place mascot art in the card art folder.
+
+## Style check for new cards
+
+New cards are checked against the v5 reference set. A card fails the check if it has any of these:
+
+- Beige, cream, seafoam, teal or canary yellow
+- The Botski mascot
+- Real people
+- Any text
+
+A card that fails gets one redo at most, then it is skipped.
+
+## Maker uploads
+
+Makers can upload their own card image when uploads are on. See [Card art and media](/makers/card-art-and-media) for file types and limits.
+
+## Sources
+
+- Repo `public/brand/template-cards/README.md`
+- Botski card style check rules used for the v5 set

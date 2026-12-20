@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" role="img" aria-labelledby="botski-face-title botski-face-desc">
+  <title id="botski-face-title">Botski</title>
+  <desc id="botski-face-desc">Botski face from approved-brand-reference.png. Teal circular head, orange glasses, ink eyes. Round lens viewer-left (anatomical right) with pencil and loupe. Rounded-square lens viewer-right. Never mirrored.</desc>
+  <g id="botski-head" class="botski-head">
+    <circle id="botski-helmet" cx="100" cy="104" r="88" fill="#155b61"/>
+    <circle cx="100" cy="100" r="86" fill="#0d7377"/>
+    <circle id="botski-visor" cx="100" cy="110" r="58" fill="#111315"/>
+    <g id="tool-loupe" class="botski-loupe" data-anatomy="anatomical-right" data-tool="loupe">
+      <circle cx="72" cy="34" r="20" fill="#0d7377" fill-opacity="0.28"/>
+      <circle cx="72" cy="34" r="20" stroke="#f57f17" stroke-width="8" fill="none"/>
+    </g>
+    <g id="tool-pencil" class="botski-pencil" data-anatomy="anatomical-right" data-tool="pencil">
+      <g transform="rotate(-18 30 78)">
+        <rect x="24" y="18" width="12" height="9" rx="2" fill="#f1e9db"/>
+        <rect x="24" y="27" width="12" height="5" fill="#9b9d98"/>
+        <rect x="24" y="32" width="12" height="46" fill="#f57f17"/>
+        <polygon points="24,78 36,78 30,94" fill="#fefbf5"/>
+        <polygon points="27.2,85 32.8,85 30,94" fill="#111315"/>
+      </g>
+    </g>
+    <g id="botski-lenses" class="botski-lenses">
+      <g id="lens-anatomical-right" class="botski-lens botski-lens--round" data-lens="round" data-anatomy="right" data-viewer="left">
+        <circle cx="76" cy="114" r="26" fill="#111315"/>
+        <circle cx="76" cy="114" r="26" stroke="#f57f17" stroke-width="8" fill="none"/>
+        <circle id="eye-anatomical-right" class="botski-eye" cx="76" cy="114" r="17" fill="#111315"/>
+      </g>
+      <path id="bridge" d="M102 114h10" stroke="#f57f17" stroke-width="7" stroke-linecap="round"/>
+      <g id="lens-anatomical-left" class="botski-lens botski-lens--square" data-lens="rounded-square" data-anatomy="left" data-viewer="right">
+        <rect x="110" y="88" width="52" height="52" rx="16" fill="#111315"/>
+        <rect x="110" y="88" width="52" height="52" rx="16" stroke="#f57f17" stroke-width="8" fill="none"/>
+        <circle id="eye-anatomical-left" class="botski-eye" cx="136" cy="114" r="17" fill="#111315"/>
+      </g>
+    </g>
+  </g>
+</svg>
