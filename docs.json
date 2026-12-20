@@ -1,6 +1,9 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
+  "theme": "maple",
+  "icons": {
+    "library": "lucide"
+  },
   "name": "Botski Docs",
   "description": "Docs for Botski (bot.ski): finding and sharing Grok Bot templates, Learn guides, the glossary, and the Botski MCP server.",
   "colors": {
@@ -14,9 +17,39 @@
     "href": "https://bot.ski"
   },
   "favicon": "/logo/botski-face.svg",
+  "fonts": {
+    "heading": {
+      "family": "Schibsted Grotesk",
+      "weight": 700
+    },
+    "body": {
+      "family": "Atkinson Hyperlegible",
+      "weight": 400
+    }
+  },
+  "background": {
+    "decoration": "gradient",
+    "color": {
+      "light": "#f7f8fd",
+      "dark": "#131833"
+    }
+  },
+  "appearance": {
+    "default": "system"
+  },
+  "styling": {
+    "eyebrows": "breadcrumbs"
+  },
   "navbar": {
     "links": [
-      { "label": "bot.ski", "href": "https://bot.ski" }
+      {
+        "label": "bot.ski",
+        "href": "https://bot.ski"
+      },
+      {
+        "type": "github",
+        "href": "https://github.com/JoeProAI/botski-docs"
+      }
     ],
     "primary": {
       "type": "button",
@@ -29,20 +62,59 @@
       {
         "header": "Botski",
         "items": [
-          { "label": "Templates", "href": "https://bot.ski/templates" },
-          { "label": "Learn", "href": "https://bot.ski/learn" },
-          { "label": "Glossary", "href": "https://bot.ski/learn/glossary" }
+          {
+            "label": "Templates",
+            "href": "https://bot.ski/templates"
+          },
+          {
+            "label": "Learn",
+            "href": "https://bot.ski/learn"
+          },
+          {
+            "label": "Glossary",
+            "href": "https://bot.ski/learn/glossary"
+          }
         ]
       },
       {
         "header": "Policies",
         "items": [
-          { "label": "Community guidelines", "href": "https://bot.ski/legal/community-guidelines" },
-          { "label": "Terms", "href": "https://bot.ski/legal/terms" },
-          { "label": "Privacy", "href": "https://bot.ski/legal/privacy" }
+          {
+            "label": "Community guidelines",
+            "href": "https://bot.ski/legal/community-guidelines"
+          },
+          {
+            "label": "Terms",
+            "href": "https://bot.ski/legal/terms"
+          },
+          {
+            "label": "Privacy",
+            "href": "https://bot.ski/legal/privacy"
+          }
+        ]
+      },
+      {
+        "header": "Docs",
+        "items": [
+          {
+            "label": "Quickstart",
+            "href": "/quickstart"
+          },
+          {
+            "label": "Makers",
+            "href": "/makers/submitting-a-template"
+          },
+          {
+            "label": "Botski MCP server",
+            "href": "/api-and-mcp/mcp-overview"
+          }
         ]
       }
-    ]
+    ],
+    "socials": {
+      "website": "https://bot.ski",
+      "github": "https://github.com/JoeProAI/botski-docs"
+    }
   },
   "navigation": {
     "tabs": [
@@ -85,7 +157,10 @@
         "groups": [
           {
             "group": "Learn",
-            "pages": ["learn/overview", "learn/glossary"]
+            "pages": [
+              "learn/overview",
+              "learn/glossary"
+            ]
           }
         ]
       },
@@ -94,7 +169,10 @@
         "groups": [
           {
             "group": "Public data",
-            "pages": ["api-and-mcp/overview", "api-and-mcp/llms-txt"]
+            "pages": [
+              "api-and-mcp/overview",
+              "api-and-mcp/llms-txt"
+            ]
           },
           {
             "group": "Botski MCP server",

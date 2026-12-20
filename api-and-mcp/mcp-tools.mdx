@@ -8,6 +8,18 @@ keywords: ["MCP", "tools", "resources", "search_botski", "search_templates", "bo
 The Botski MCP server is in a draft branch and is not deployed yet. This reference comes from the draft code and may change before it ships.
 </Warning>
 
+<Columns cols={3}>
+  <Card title="Templates" icon="layout-grid" href="#search_templates">
+    Five tools to search, read and list templates, categories and makers.
+  </Card>
+  <Card title="Learn and glossary" icon="book-open" href="#search_glossary">
+    Five tools for glossary terms, Learn guides and the FAQ.
+  </Card>
+  <Card title="Site, blog and compare" icon="newspaper" href="#search_botski">
+    Four tools to search Botski, read blog posts and compare assistants.
+  </Card>
+</Columns>
+
 Every tool is read-only and returns public JSON, the same fields the matching bot.ski page or public JSON feed shows. List tools return 20 rows by default and 50 at most. When a slug is not found, the tool returns an error result such as `No public template found for "..."`.
 
 ## Tool list
